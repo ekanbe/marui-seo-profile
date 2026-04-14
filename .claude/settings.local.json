@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__aidesigner__get_credit_status",
+      "mcp__aidesigner__generate_design"
+    ]
+  }
+}

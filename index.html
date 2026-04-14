@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マルイ物産Web事業部 | データ駆動型Webコンサルティング</title>
+    <meta name="description" content="商社バックボーン×現役アナリストによる中規模企業向けWeb成長支援。SEO、CRO、LINE公式アカウント運用をハンズオンでサポート。">
+
+    <!--
+    aesthetic_dna: International Typographic Style (Swiss Style), Minimalist Brutalism
+    ui_paradigm: Strict Grid/Ledger Layout, High-Contrast Typography, Asymmetrical Hierarchy
+    palette: Marui Navy (#0A2540), Marui Orange (#E8743B), Off-White (#FAFAFA), Slate Borders
+    run_id: b7bcacc4-9ac8-43c2-9ff3-0ca1e48277f1
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navydark: '#0A2540',
+                        accent: '#E8743B',
+                        paper: '#FAFAFA',
+                        line: '#D1D5DB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                        ja: ['Noto Sans JP', 'sans-serif']
+                    },
+                    gridTemplateColumns: {
+                        'swiss': 'repeat(12, minmax(0, 1fr))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0A2540;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .swiss-border-b { border-bottom: 1px solid #D1D5DB; }
+        .swiss-border-t { border-top: 1px solid #D1D5DB; }
+        .swiss-border-l { border-left: 1px solid #D1D5DB; }
+        .swiss-border-r { border-right: 1px solid #D1D5DB; }
+
+        @media (min-width: 768px) {
+            .md\:swiss-border-l { border-left: 1px solid #D1D5DB; }
+            .md\:swiss-border-r { border-right: 1px solid #D1D5DB; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAFAFA; border-left: 1px solid #D1D5DB; }
+        ::-webkit-scrollbar-thumb { background: #0A2540; }
+        ::-webkit-scrollbar-thumb:hover { background: #E8743B; }
+
+        ::selection { background: #E8743B; color: #FAFAFA; }
+
+        .swiss-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #D1D5DB;
+            padding: 0.75rem 0;
+            font-size: 1rem;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        .swiss-input:focus { outline: none; border-bottom-color: #E8743B; }
+
+        .btn-swiss {
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s ease;
+        }
+        .btn-swiss::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0A2540;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+            z-index: -1;
+        }
+        .btn-swiss:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="relative">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-paper/90 backdrop-blur-md swiss-border-b transition-colors duration-300">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 flex items-center justify-between h-20">
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-accent"></div>
+                <div class="font-ja font-bold text-lg md:text-xl tracking-tight leading-none pt-1">
+                    <span class="text-xs font-normal block tracking-wider text-navydark/60 mb-0.5">株式会社マルイ物産</span>
+                    マルイ物産Web事業部
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex gap-8 text-sm font-en font-medium tracking-wide">
+                    <a href="#services" class="hover:text-accent transition-colors block py-2">Services</a>
+                    <a href="#results" class="hover:text-accent transition-colors block py-2">Results</a>
+                    <a href="#pricing" class="hover:text-accent transition-colors block py-2">Pricing</a>
+                </nav>
+                <a href="#contact" class="bg-accent text-white px-6 py-3 text-sm font-bold font-ja tracking-wide hover:bg-navydark transition-colors duration-300 flex items-center gap-2">
+                    無料相談
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full pt-20">
+
+        <section class="max-w-[1600px] mx-auto px-6 md:px-12 pt-20 pb-32">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-24 items-end">
+
+                <div class="md:col-span-8 fade-in-up">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="font-en text-accent font-bold tracking-widest text-sm">— STRATEGIC WEB CONSULTING</span>
+                    </div>
+                    <h1 class="font-ja font-black text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tighter mb-8 text-navydark break-keep">
+                        確かな分析力で、<br>ビジネスを加速させる。
+                    </h1>
+                    <p class="font-ja text-lg md:text-xl leading-relaxed text-navydark/80 max-w-2xl font-medium">
+                        マルイ物産Web事業部は、商社のビジネス視点と現役アナリストのデータ分析を掛け合わせ、中規模企業のWeb集客をハンズオンで支援します。
+                    </p>
+                    <div class="mt-12 flex gap-4">
+                        <a href="#contact" class="btn-swiss bg-accent text-white px-8 py-5 text-base font-bold font-ja tracking-wider inline-flex items-center gap-3 z-10 border border-accent hover:border-navydark">
+                            ビジネスの課題をご相談ください
+                            <i class="ph ph-arrow-down-right text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 fade-in-up delay-200 hidden md:block">
+                    <div class="aspect-[3/4] relative overflow-hidden bg-gray-200 grayscale contrast-125">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+                             alt="Abstract architectural building representing solid structure and business growth"
+                             class="object-cover w-full h-full object-center mix-blend-multiply opacity-80" />
+                        <div class="absolute inset-0 border border-navydark/20"></div>
+                        <div class="absolute top-1/3 left-0 w-full border-t border-navydark/30"></div>
+                        <div class="absolute top-0 left-1/3 h-full border-l border-navydark/30"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="swiss-border-t">
+            <div class="max-w-[1600px] mx-auto px-6 md:px-12 py-24">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                    <div class="md:col-span-4">
+                        <h2 class="font-en text-4xl font-bold tracking-tight mb-2">Pain Points</h2>
+                        <h3 class="font-ja text-sm font-bold text-accent tracking-widest">こんな課題ありませんか？</h3>
+                    </div>
+
+                    <div class="md:col-span-8">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+                            <div class="relative pt-6 swiss-border-t">
+                                <span class="absolute -top-3 left-0 bg-paper px-2 font-en font-black text-2xl text-navydark">01</span>
+                                <h4 class="font-ja font-bold text-lg mb-3">何から始めるべきか不明瞭</h4>
+                                <p class="font-ja text-sm text-navydark/70 leading-relaxed">Webからの問い合わせが鳴らず、広告・SEO・SNSのどれに投資すべきか判断できない。</p>
+                            </div>
+                            <div class="relative pt-6 swiss-border-t">
+                                <span class="absolute -top-3 left-0 bg-paper px-2 font-en font-black text-2xl text-navydark">02</span>
+                                <h4 class="font-ja font-bold text-lg mb-3">外注予算が限られている</h4>
+                                <p class="font-ja text-sm text-navydark/70 leading-relaxed">専門家を雇う、または大手広告代理店に依頼するほどの数百万円単位の予算は組めない。</p>
+                            </div>
+                            <div class="relative pt-6 swiss-border-t">
+                                <span class="absolute -top-3 left-0 bg-paper px-2 font-en font-black text-2xl text-navydark">03</span>
+                                <h4 class="font-ja font-bold text-lg mb-3">制作会社の提案不足</h4>
+                                <p class="font-ja text-sm text-navydark/70 leading-relaxed">現在の保守契約が形骸化しており、数値を伸ばすためのプロアクティブな提案がない。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="swiss-border-t bg-white">
+            <div class="max-w-[1600px] mx-auto px-6 md:px-12 py-24">
+
+                <div class="mb-16">
+                    <h2 class="font-en text-5xl md:text-7xl font-bold tracking-tighter mb-4">Core Services.</h2>
+                    <p class="font-ja text-navydark/70 max-w-xl text-lg relative pl-6">
+                        <span class="absolute left-0 top-2 w-[2px] h-full bg-accent"></span>
+                        データに基づいた仮説検証サイクルを回し、最速で成果へ導く3つの領域。
+                    </p>
+                </div>
+
+                <div class="flex flex-col border-t-2 border-navydark">
+
+                    <div class="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-10 swiss-border-b hover:bg-gray-50 transition-colors cursor-default">
+                        <div class="md:col-span-1 font-en text-xl text-navydark/50 font-bold">SEO</div>
+                        <div class="md:col-span-3">
+                            <h3 class="font-en text-3xl font-black mb-1">SEO Consulting</h3>
+                            <h4 class="font-ja text-sm font-bold text-accent">検索エンジン最適化</h4>
+                        </div>
+                        <div class="md:col-span-5 font-ja text-base text-navydark/80 leading-relaxed">
+                            ビッグデータを用いたキーワード分析から、検索意図を満たす記事制作、リライト、内部構造の最適化まで一気通貫。大手代理店水準の精緻な分析を提供します。
+                        </div>
+                        <div class="md:col-span-3">
+                            <ul class="font-ja text-sm space-y-2 text-navydark bg-paper p-4 border border-line">
+                                <li>— キーワード・競合分析</li>
+                                <li>— 専門家監修 記事制作</li>
+                                <li>— 既存UX・UIの内部施策</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-10 swiss-border-b hover:bg-gray-50 transition-colors cursor-default">
+                        <div class="md:col-span-1 font-en text-xl text-navydark/50 font-bold">CRO</div>
+                        <div class="md:col-span-3">
+                            <h3 class="font-en text-3xl font-black mb-1">CRO Consulting</h3>
+                            <h4 class="font-ja text-sm font-bold text-accent">コンバージョン率最適化</h4>
+                        </div>
+                        <div class="md:col-span-5 font-ja text-base text-navydark/80 leading-relaxed">
+                            アクセスを無駄にしないためのUI/UX改善。ヒートマップ分析によるユーザー行動の可視化とA/Bテストを通じ、ランディングページやフォームの最適化を図ります。
+                        </div>
+                        <div class="md:col-span-3">
+                            <ul class="font-ja text-sm space-y-2 text-navydark bg-paper p-4 border border-line">
+                                <li>— LPO (ランディングページ改善)</li>
+                                <li>— EFO (フォーム最適化)</li>
+                                <li>— ヒートマップ行動分析</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-10 swiss-border-b hover:bg-gray-50 transition-colors cursor-default">
+                        <div class="md:col-span-1 font-en text-xl text-navydark/50 font-bold">LNE</div>
+                        <div class="md:col-span-3">
+                            <h3 class="font-en text-3xl font-black mb-1">LINE Official</h3>
+                            <h4 class="font-ja text-sm font-bold text-accent">LINE公式アカウント運用</h4>
+                        </div>
+                        <div class="md:col-span-5 font-ja text-base text-navydark/80 leading-relaxed">
+                            獲得した顧客のLTV（顧客生涯価値）を最大化するCRM施策。高度なセグメント配信の設計から、リッチメニューの構築、日々の配信運用までを代行します。
+                        </div>
+                        <div class="md:col-span-3">
+                            <ul class="font-ja text-sm space-y-2 text-navydark bg-paper p-4 border border-line">
+                                <li>— 配信シナリオ設計</li>
+                                <li>— 顧客属性別セグメント配信</li>
+                                <li>— リッチメニュー構築</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="bg-navydark text-paper py-24">
+            <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                    <div class="lg:col-span-4">
+                        <span class="text-accent font-en font-bold tracking-widest text-sm">— PROVEN METHODOLOGY</span>
+                        <h2 class="font-ja text-3xl md:text-5xl font-black mt-4 mb-6 leading-tight">
+                            自社メディア3サイトを<br>運営・グロース中
+                        </h2>
+                        <p class="font-ja text-paper/70 text-sm leading-relaxed mb-8">
+                            コンサルティングだけでなく、自社でリスクを取り、複数のオウンドメディアを運営。リアルタイムでアルゴリズム変動を検証し、実証済みの「生きたノウハウ」だけをクライアントに提供します。
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/20">
+                        <div class="bg-navydark p-8 flex flex-col justify-between">
+                            <div class="font-ja text-xs text-white/50 mb-12">Media A : BtoB商材特化メディア</div>
+                            <div>
+                                <div class="font-en text-5xl font-black text-accent mb-2">+340<span class="text-2xl">%</span></div>
+                                <div class="font-ja text-sm font-bold border-t border-white/20 pt-4 mt-2">6ヶ月間のPV増加率</div>
+                            </div>
+                        </div>
+                        <div class="bg-navydark p-8 flex flex-col justify-between">
+                            <div class="font-ja text-xs text-white/50 mb-12">Media B : ライフスタイル情報サイト</div>
+                            <div>
+                                <div class="font-en text-5xl font-black text-white mb-2">+1.2<span class="text-2xl">万</span></div>
+                                <div class="font-ja text-sm font-bold border-t border-white/20 pt-4 mt-2">月間オーガニック流入純増</div>
+                            </div>
+                        </div>
+                        <div class="bg-navydark p-8 flex flex-col justify-between">
+                            <div class="font-ja text-xs text-white/50 mb-12">Media C : ニッチ産業向けポータル</div>
+                            <div>
+                                <div class="font-en text-5xl font-black text-white mb-2">+1.5<span class="text-2xl">pt</span></div>
+                                <div class="font-ja text-sm font-bold border-t border-white/20 pt-4 mt-2">CVR（コンバージョン率）改善</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-[1600px] mx-auto px-6 md:px-12 py-32 overflow-hidden">
+            <h2 class="font-en text-center text-accent tracking-widest text-sm font-bold mb-4">— ADVANTAGE</h2>
+            <h3 class="font-ja text-center text-4xl md:text-5xl font-black mb-20 text-navydark">なぜ選ばれるのか</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 relative">
+                <div class="hidden lg:block absolute top-[28px] left-8 right-8 h-px bg-line z-0"></div>
+
+                <div class="relative z-10 bg-paper">
+                    <div class="w-14 h-14 bg-navydark flex items-center justify-center font-en text-white font-bold text-xl mb-6">01</div>
+                    <h4 class="font-ja text-xl font-bold mb-4 text-navydark">現役アナリストの<br>直轄対応</h4>
+                    <p class="font-ja text-sm text-navydark/70 leading-relaxed">
+                        大手広告代理店でナショナルクライアントのデータ分析・SEO戦略を担当してきた実務担当者が、前線で直接ディレクション。営業担当との伝言ゲームを無くし、高次元の施策を直投入します。
+                    </p>
+                </div>
+
+                <div class="relative z-10 bg-paper">
+                    <div class="w-14 h-14 bg-navydark flex items-center justify-center font-en text-white font-bold text-xl mb-6">02</div>
+                    <h4 class="font-ja text-xl font-bold mb-4 text-navydark">「商社」バックボーンの<br>ビジネス視点</h4>
+                    <p class="font-ja text-sm text-navydark/70 leading-relaxed">
+                        「PVを増やす」だけのWeb屋ではありません。マルイ物産という商社での実業経験から、業界構造や利益率、サプライチェーンまで俯瞰した「事業成長・売上」に直結する戦略を描きます。
+                    </p>
+                </div>
+
+                <div class="relative z-10 bg-paper">
+                    <div class="w-14 h-14 bg-navydark flex items-center justify-center font-en text-white font-bold text-xl mb-6">03</div>
+                    <h4 class="font-ja text-xl font-bold mb-4 text-navydark">小規模チームの<br>圧倒的アジリティ</h4>
+                    <p class="font-ja text-sm text-navydark/70 leading-relaxed">
+                        意思決定速度が遅い大規模エージェンシーに対し、我々は超少数精鋭。トレンドの変化やアルゴリズムのアップデートに対し、即座に仮説を立て、即座に実行するスピード感を提供します。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="swiss-border-t bg-gray-100/50">
+            <div class="max-w-[1600px] mx-auto px-6 md:px-12 py-24">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                    <div>
+                        <h2 class="font-en text-5xl md:text-6xl font-black mb-2">Pricing</h2>
+                        <p class="font-ja text-navydark/70">課題に合わせた3つのベースプラン</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    <div class="bg-white border border-line p-8 flex flex-col h-full hover:shadow-xl transition-shadow duration-300">
+                        <div class="mb-8">
+                            <span class="inline-block bg-gray-100 px-3 py-1 text-xs font-en font-bold tracking-widest text-navydark/60 mb-4">BASE</span>
+                            <h3 class="font-en text-2xl font-black mb-2">Small</h3>
+                            <p class="font-ja text-sm text-navydark/60 min-h-[40px]">既存リソースを活用し、低予算からアドバイザリーを希望する企業様向け。</p>
+                        </div>
+                        <div class="font-en text-4xl font-black mb-1">
+                            Pricing TBD<span class="text-base font-ja text-navydark/50 font-normal ml-2">/ 月〜</span>
+                        </div>
+                        <div class="my-8 flex-grow">
+                            <div class="font-ja text-xs font-bold border-b border-line pb-2 mb-4">対応範囲</div>
+                            <ul class="space-y-3 font-ja text-sm text-navydark/80">
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>月1回の定例MTG</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>SEO・改善指示書の作成</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>チャット相談無制限</li>
+                                <li class="flex gap-2 items-start text-navydark/30"><i class="ph ph-minus mt-0.5"></i>記事制作代行・実装代行なし</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-[2px] border-navydark p-8 flex flex-col h-full relative -mt-4 mb-4 hover:shadow-xl transition-shadow duration-300">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 text-xs font-en font-bold tracking-widest">RECOMMENDED</div>
+                        <div class="mb-8 mt-2">
+                            <span class="inline-block bg-navydark/10 text-navydark px-3 py-1 text-xs font-en font-bold tracking-widest mb-4">CORE</span>
+                            <h3 class="font-en text-3xl font-black mb-2 text-accent">Standard</h3>
+                            <p class="font-ja text-sm text-navydark/60 min-h-[40px]">戦略から実務（制作・実装）までをワンストップで伴走する標準プラン。</p>
+                        </div>
+                        <div class="font-en text-4xl font-black mb-1">
+                            Pricing TBD<span class="text-base font-ja text-navydark/50 font-normal ml-2">/ 月〜</span>
+                        </div>
+                        <div class="my-8 flex-grow">
+                            <div class="font-ja text-xs font-bold border-b border-line pb-2 mb-4">対応範囲 (Smallに加え)</div>
+                            <ul class="space-y-3 font-ja text-sm text-navydark/80">
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>月2回の定例MTG</li>
+                                <li class="flex gap-2 items-start font-bold"><i class="ph ph-check text-accent mt-0.5"></i>高品質なSEO記事制作（月N本）</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>LPのA/Bテスト設計・実行</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>LINE公式配信シナリオ構築</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-line p-8 flex flex-col h-full hover:shadow-xl transition-shadow duration-300">
+                        <div class="mb-8">
+                            <span class="inline-block bg-gray-100 px-3 py-1 text-xs font-en font-bold tracking-widest text-navydark/60 mb-4">ENTERPRISE</span>
+                            <h3 class="font-en text-2xl font-black mb-2">Custom</h3>
+                            <p class="font-ja text-sm text-navydark/60 min-h-[40px]">新規メディアの立ち上げから運用体制の構築までフルコミット。</p>
+                        </div>
+                        <div class="font-en text-3xl font-black mb-1">
+                            お見積もり
+                        </div>
+                        <div class="my-8 flex-grow">
+                            <div class="font-ja text-xs font-bold border-b border-line pb-2 mb-4">対応範囲ベース</div>
+                            <ul class="space-y-3 font-ja text-sm text-navydark/80">
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>週次でのアジャイル運用</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>専属プロジェクトチーム編成</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>大規模データ基盤の構築支援</li>
+                                <li class="flex gap-2 items-start"><i class="ph ph-check text-accent mt-0.5"></i>社内運用チームの育成研修</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="swiss-border-t bg-white">
+            <div class="max-w-[1600px] mx-auto px-6 md:px-12 py-0">
+                <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[800px]">
+
+                    <div class="lg:col-span-5 bg-navydark text-paper p-12 md:p-20 flex flex-col justify-between">
+                        <div>
+                            <h2 class="font-en text-5xl md:text-6xl font-black leading-tight mb-6">Let's<br>Build<br><span class="text-accent">Together.</span></h2>
+                            <p class="font-ja text-paper/70 mb-12 max-w-sm leading-relaxed">
+                                まずは現状の課題をそのままお聞かせください。商社視点のビジネスプランと、アナリスト視点のデータプランを掛け合わせ、最適なアクションをご提案します。
+                            </p>
+                        </div>
+                        <div class="space-y-6 border-t border-white/20 pt-8 font-ja text-sm">
+                            <div>
+                                <div class="text-white/50 text-xs mb-1 font-en tracking-widest">COMPANY</div>
+                                <div>株式会社マルイ物産 マルイ物産Web事業部</div>
+                            </div>
+                            <div>
+                                <div class="text-white/50 text-xs mb-1 font-en tracking-widest">BUSINESS HOURS</div>
+                                <div>平日 10:00 - 18:00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-12 md:p-20 flex items-center bg-paper">
+                        <form action="#" method="POST" class="w-full max-w-2xl mx-auto space-y-12">
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                                <div class="relative group">
+                                    <label for="name" class="font-ja text-xs font-bold text-navydark tracking-widest uppercase block mb-1">お名前 <span class="text-accent">*</span></label>
+                                    <input type="text" id="name" name="name" required class="swiss-input" placeholder="山田 太郎">
+                                </div>
+
+                                <div class="relative group">
+                                    <label for="company" class="font-ja text-xs font-bold text-navydark tracking-widest uppercase block mb-1">貴社名 <span class="text-accent">*</span></label>
+                                    <input type="text" id="company" name="company" required class="swiss-input" placeholder="株式会社〇〇">
+                                </div>
+                            </div>
+
+                            <div class="relative group">
+                                <label for="email" class="font-ja text-xs font-bold text-navydark tracking-widest uppercase block mb-1">メールアドレス <span class="text-accent">*</span></label>
+                                <input type="email" id="email" name="email" required class="swiss-input" placeholder="info@example.com">
+                            </div>
+
+                            <div class="relative group">
+                                <label for="message" class="font-ja text-xs font-bold text-navydark tracking-widest uppercase block mb-1">ご相談内容 <span class="text-accent">*</span></label>
+                                <textarea id="message" name="message" rows="4" required class="swiss-input resize-none" placeholder="Web集客の課題、検討中のサービスなど自由にご記入ください。"></textarea>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="w-full md:w-auto btn-swiss bg-navydark text-white px-12 py-5 font-ja font-bold tracking-widest hover:text-white flex items-center justify-center md:justify-start gap-4">
+                                    送信する
+                                    <i class="ph ph-paper-plane-right text-xl"></i>
+                                </button>
+                                <p class="font-ja text-xs text-navydark/50 mt-4 text-center md:text-left">※通常2営業日以内に担当者よりご返信いたします。</p>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-navydark border-t border-white/10 text-white pt-16 pb-8">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+            <div class="md:col-span-4">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-3 h-3 bg-accent"></div>
+                    <div class="font-ja font-bold text-lg tracking-tight">マルイ物産Web事業部</div>
+                </div>
+                <p class="font-ja text-xs text-white/50 leading-relaxed max-w-xs">
+                    データ分析と商社視点のビジネス戦略で、持続可能なWeb成長を支援します。
+                </p>
+            </div>
+
+            <div class="md:col-span-2 md:col-start-9">
+                <div class="font-en text-xs font-bold tracking-widest text-white/50 mb-4">MENU</div>
+                <ul class="space-y-2 font-en text-sm">
+                    <li><a href="#services" class="hover:text-accent transition-colors">Services</a></li>
+                    <li><a href="#results" class="hover:text-accent transition-colors">Results</a></li>
+                    <li><a href="#pricing" class="hover:text-accent transition-colors">Pricing</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2">
+                <div class="font-en text-xs font-bold tracking-widest text-white/50 mb-4">LEGAL</div>
+                <ul class="space-y-2 font-ja text-sm text-white/80">
+                    <li><a href="#" class="hover:text-accent transition-colors">企業情報 (株式会社マルイ物産)</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">プライバシーポリシー</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="font-en text-xs text-white/40 tracking-widest">
+                &copy; <span id="year"></span> MARUI BUSSAN CO.,LTD. ALL RIGHTS RESERVED.
+            </div>
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-300 group">
+                <i class="ph ph-arrow-up text-white/70 group-hover:text-white"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
+</content>
+</invoke>
